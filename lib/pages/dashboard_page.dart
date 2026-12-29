@@ -333,12 +333,20 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
         ),
         if (action.isNotEmpty)
-          Text(
-            action,
-            style: const TextStyle(
-              color: bikeHubRed,
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
+          TextButton(
+            onPressed: () => setState(() => _selectedIndex = 1),
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              minimumSize: const Size(0, 36),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            child: Text(
+              action,
+              style: const TextStyle(
+                color: bikeHubRed,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
       ],
@@ -350,39 +358,46 @@ class _DashboardPageState extends State<DashboardPage> {
     String subtitle,
     IconData icon,
     Color tint,
-  ) => Container(
-    padding: const EdgeInsets.all(14),
-    decoration: BoxDecoration(
-      color: Colors.white,
+  ) => Material(
+    color: Colors.transparent,
+    child: InkWell(
+      onTap: () => setState(() => _selectedIndex = 1),
       borderRadius: BorderRadius.circular(17),
-      border: Border.all(color: bikeHubLine),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            color: tint,
-            borderRadius: BorderRadius.circular(13),
-          ),
-          child: Icon(icon, color: bikeHubRed, size: 23),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(17),
+          border: Border.all(color: bikeHubLine),
         ),
-        const SizedBox(height: 12),
-        Text(
-          title,
-          style: const TextStyle(
-            color: bikeHubInk,
-            fontWeight: FontWeight.w700,
-          ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: tint,
+                borderRadius: BorderRadius.circular(13),
+              ),
+              child: Icon(icon, color: bikeHubRed, size: 23),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              title,
+              style: const TextStyle(
+                color: bikeHubInk,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 3),
+            Text(
+              subtitle,
+              style: const TextStyle(color: bikeHubMuted, fontSize: 11),
+            ),
+          ],
         ),
-        const SizedBox(height: 3),
-        Text(
-          subtitle,
-          style: const TextStyle(color: bikeHubMuted, fontSize: 11),
-        ),
-      ],
+      ),
     ),
   );
 

@@ -11,7 +11,18 @@ class SignupPage extends StatefulWidget {
 }
 
 class _SignupPageState extends State<SignupPage> {
+  final _formKey = GlobalKey<FormState>();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
   DashboardRole _role = DashboardRole.user;
+
+  @override
+  void dispose() {
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: bikeHubPale,
@@ -55,9 +66,11 @@ class _SignupPageState extends State<SignupPage> {
                       ),
                     ],
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                       Row(
                         children: [
                           Expanded(child: _tab(context, 'Log in', false)),
@@ -69,8 +82,12 @@ class _SignupPageState extends State<SignupPage> {
                       _rolePicker(),
                       const SizedBox(height: 17),
                       _label('Full name'),
-                      const TextField(
+                      TextFormField(
                         textCapitalization: TextCapitalization.words,
+                        validator: (value) =>
+                            value == null || value.trim().isEmpty
+                            ? 'Enter your full name'
+                            : null,
                         decoration: InputDecoration(
                           hintText: 'Your full name',
                           prefixIcon: Icon(
@@ -81,8 +98,12 @@ class _SignupPageState extends State<SignupPage> {
                       ),
                       const SizedBox(height: 14),
                       _label('Mobile number or email'),
-                      const TextField(
+                      TextFormField(
                         keyboardType: TextInputType.emailAddress,
+                        validator: (value) =>
+                            value == null || value.trim().isEmpty
+                            ? 'Enter your mobile number or email'
+                            : null,
                         decoration: InputDecoration(
                           hintText: '+977 9841-234567',
                           prefixIcon: Icon(
@@ -93,8 +114,13 @@ class _SignupPageState extends State<SignupPage> {
                       ),
                       const SizedBox(height: 14),
                       _label('Password'),
-                      const TextField(
+                      TextFormField(
+                        controller: _passwordController,
                         obscureText: true,
+                        validator: (value) =>
+                            value == null || value.length < 8
+                            ? 'Use at least 8 characters'
+                            : null,
                         decoration: InputDecoration(
                           hintText: 'Create a password',
                           prefixIcon: Icon(
@@ -105,8 +131,13 @@ class _SignupPageState extends State<SignupPage> {
                       ),
                       const SizedBox(height: 14),
                       _label('Confirm password'),
-                      const TextField(
+                      TextFormField(
+                        controller: _confirmPasswordController,
                         obscureText: true,
+                        validator: (value) =>
+                            value != _passwordController.text
+                            ? 'Passwords do not match'
+                            : null,
                         decoration: InputDecoration(
                           hintText: 'Re-enter your password',
                           prefixIcon: Icon(
@@ -118,12 +149,16 @@ class _SignupPageState extends State<SignupPage> {
                       const SizedBox(height: 21),
                       FilledButton(
                         style: bikeHubButtonStyle(),
-                        onPressed: () => Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => DashboardPage(role: _role),
-                          ),
-                        ),
+                        onPressed: () {
+                          if (_formKey.currentState!.validate()) {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => DashboardPage(role: _role),
+                              ),
+                            );
+                          }
+                        },
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -133,7 +168,8 @@ class _SignupPageState extends State<SignupPage> {
                           ],
                         ),
                       ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),

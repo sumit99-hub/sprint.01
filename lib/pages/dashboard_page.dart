@@ -23,6 +23,7 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage> {
   int _selectedIndex = 0;
+  bool _isAvailable = true;
 
   List<String> get _tabs => switch (widget.role) {
     DashboardRole.user => ['Home', 'Bookings', 'Inbox', 'Profile'],
@@ -257,10 +258,11 @@ class _DashboardPageState extends State<DashboardPage> {
     const SizedBox(height: 22),
     _sectionHeading('Workshop status', ''),
     _statusCard(
-      'You’re available for new jobs',
-      'Turn off availability when you’re away.',
-      Icons.check_circle_outline_rounded,
-      bikeHubGreen,
+      _isAvailable ? 'Available for new jobs' : 'Not taking new jobs',
+      'Tap to ${_isAvailable ? 'pause' : 'resume'} job requests.',
+      _isAvailable ? Icons.check_circle_outline_rounded : Icons.pause_circle_outline,
+      _isAvailable ? bikeHubGreen : bikeHubMuted,
+      onTap: () => setState(() => _isAvailable = !_isAvailable),
     ),
   ];
 
@@ -545,7 +547,13 @@ class _DashboardPageState extends State<DashboardPage> {
     ),
   );
 
-  Widget _statusCard(String title, String detail, IconData icon, Color color) =>
+  Widget _statusCard(
+    String title,
+    String detail,
+    IconData icon,
+    Color color, {
+    VoidCallback? onTap,
+  }) =>
       Container(
         padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
@@ -553,31 +561,38 @@ class _DashboardPageState extends State<DashboardPage> {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: bikeHubLine),
         ),
-        child: Row(
-          children: [
-            Icon(icon, color: color, size: 24),
-            const SizedBox(width: 11),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      color: bikeHubInk,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Row(
+            children: [
+              Icon(icon, color: color, size: 24),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        color: bikeHubInk,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    detail,
-                    style: const TextStyle(color: bikeHubMuted, fontSize: 11),
-                  ),
-                ],
+                    const SizedBox(height: 4),
+                    Text(
+                      detail,
+                      style: const TextStyle(
+                        color: bikeHubMuted,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
 

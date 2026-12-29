@@ -11,6 +11,7 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final _formKey = GlobalKey<FormState>();
   DashboardRole _role = DashboardRole.user;
   bool _showPassword = false;
 
@@ -44,9 +45,11 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 const SizedBox(height: 24),
                 _card(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                       Row(
                         children: [
                           Expanded(child: _tab('Log in', true)),
@@ -66,8 +69,12 @@ class _LoginPageState extends State<LoginPage> {
                       _rolePicker(),
                       const SizedBox(height: 19),
                       _label('Mobile number or email'),
-                      const TextField(
+                      TextFormField(
                         keyboardType: TextInputType.emailAddress,
+                        validator: (value) =>
+                            value == null || value.trim().isEmpty
+                            ? 'Enter your mobile number or email'
+                            : null,
                         decoration: InputDecoration(
                           hintText: '+977 9841-234567',
                           prefixIcon: Icon(
@@ -102,8 +109,12 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                         ],
                       ),
-                      TextField(
+                      TextFormField(
                         obscureText: !_showPassword,
+                        validator: (value) =>
+                            value == null || value.isEmpty
+                            ? 'Enter your password'
+                            : null,
                         decoration: InputDecoration(
                           hintText: 'Enter your password',
                           prefixIcon: const Icon(
@@ -125,12 +136,16 @@ class _LoginPageState extends State<LoginPage> {
                       const SizedBox(height: 22),
                       FilledButton(
                         style: bikeHubButtonStyle(),
-                        onPressed: () => Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => DashboardPage(role: _role),
-                          ),
-                        ),
+                        onPressed: () {
+                          if (_formKey.currentState!.validate()) {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => DashboardPage(role: _role),
+                              ),
+                            );
+                          }
+                        },
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -140,7 +155,8 @@ class _LoginPageState extends State<LoginPage> {
                           ],
                         ),
                       ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 20),

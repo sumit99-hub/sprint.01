@@ -6,7 +6,6 @@ import 'package:bikerhub/pages/signup_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
-
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
@@ -17,71 +16,289 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: Padding(
-                padding: const EdgeInsets.all(22),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _brand(),
-                    const SizedBox(height: 22),
-                    const Text('Welcome back', style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: bikeHubInk)),
-                    const SizedBox(height: 26),
-                    Row(children: [Expanded(child: _tab('Log In', true)), Expanded(child: _tab('Sign Up', false))]),
-                    const SizedBox(height: 22),
-                    const Text('Select account type', style: TextStyle(color: bikeHubMuted, fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 9),
-                    _rolePicker(),
-                    const SizedBox(height: 19),
-                    const Text('Mobile number or email', style: TextStyle(color: bikeHubInk, fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 7),
-                    _input('+977 9841-234567'),
-                    const SizedBox(height: 17),
-                    Row(children: [const Text('Password', style: TextStyle(color: bikeHubInk, fontWeight: FontWeight.w600)), const Spacer(), TextButton(onPressed: () => setState(() => _showPassword = !_showPassword), child: Text(_showPassword ? 'Hide' : 'Show', style: const TextStyle(color: Color(0xFF315BC5))))]),
-                    _input('bikehub123', obscure: !_showPassword),
-                    const SizedBox(height: 22),
-                    FilledButton(style: bikeHubButtonStyle(), onPressed: () => _openDashboard(context), child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [Text('Continue as ${_role.label}'), const SizedBox(width: 10), const Icon(Icons.arrow_forward)])),
-                    const Spacer(),
-                    const Divider(color: bikeHubLine),
-                    const SizedBox(height: 12),
-                    const Center(child: Text('Kathmandu', style: TextStyle(color: bikeHubMuted, fontSize: 16))),
-                  ],
+    backgroundColor: bikeHubPale,
+    body: SafeArea(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(22, 24, 22, 22),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _brand(),
+                const SizedBox(height: 34),
+                const Text(
+                  'Welcome back',
+                  style: TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.w800,
+                    color: bikeHubInk,
+                    letterSpacing: -.6,
+                  ),
                 ),
-              ),
+                const SizedBox(height: 7),
+                const Text(
+                  'Sign in to keep your journey moving.',
+                  style: TextStyle(color: bikeHubMuted, fontSize: 14),
+                ),
+                const SizedBox(height: 24),
+                _card(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(child: _tab('Log in', true)),
+                          Expanded(child: _tab('Sign up', false)),
+                        ],
+                      ),
+                      const SizedBox(height: 21),
+                      const Text(
+                        'Account type',
+                        style: TextStyle(
+                          color: bikeHubInk,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                        ),
+                      ),
+                      const SizedBox(height: 9),
+                      _rolePicker(),
+                      const SizedBox(height: 19),
+                      _label('Mobile number or email'),
+                      const TextField(
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                          hintText: '+977 9841-234567',
+                          prefixIcon: Icon(
+                            Icons.alternate_email_rounded,
+                            size: 19,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          const Expanded(
+                            child: Text(
+                              'Password',
+                              style: TextStyle(
+                                color: bikeHubInk,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () {},
+                            child: const Text(
+                              'Forgot password?',
+                              style: TextStyle(
+                                color: bikeHubRed,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      TextField(
+                        obscureText: !_showPassword,
+                        decoration: InputDecoration(
+                          hintText: 'Enter your password',
+                          prefixIcon: const Icon(
+                            Icons.lock_outline_rounded,
+                            size: 19,
+                          ),
+                          suffixIcon: IconButton(
+                            onPressed: () =>
+                                setState(() => _showPassword = !_showPassword),
+                            icon: Icon(
+                              _showPassword
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
+                              size: 20,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      FilledButton(
+                        style: bikeHubButtonStyle(),
+                        onPressed: () => Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => DashboardPage(role: _role),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text('Continue as ${_role.label}'),
+                            const SizedBox(width: 9),
+                            const Icon(Icons.arrow_forward_rounded, size: 19),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                const Center(
+                  child: Text(
+                    'By continuing, you agree to our Terms and Privacy Policy.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: bikeHubMuted, fontSize: 11),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const Center(
+                  child: Text(
+                    'Kathmandu, Nepal',
+                    style: TextStyle(
+                      color: bikeHubMuted,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 
-  Widget _brand() => Row(children: [Container(width: 48, height: 48, decoration: BoxDecoration(color: const Color(0xFFF5DADA), borderRadius: BorderRadius.circular(14)), child: const Icon(Icons.motorcycle, color: bikeHubInk, size: 30)), const SizedBox(width: 12), const Text('Bike Hub Nepal', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800, color: bikeHubInk))]);
+  Widget _brand() => Row(
+    children: [
+      Container(
+        width: 45,
+        height: 45,
+        decoration: BoxDecoration(
+          color: bikeHubRed,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: const Icon(
+          Icons.two_wheeler_rounded,
+          color: Colors.white,
+          size: 27,
+        ),
+      ),
+      const SizedBox(width: 11),
+      const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'BIKE HUB',
+            style: TextStyle(
+              color: bikeHubInk,
+              fontSize: 17,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1.2,
+            ),
+          ),
+          Text(
+            'Ride. Repair. Repeat.',
+            style: TextStyle(color: bikeHubMuted, fontSize: 11),
+          ),
+        ],
+      ),
+    ],
+  );
+  Widget _card({required Widget child}) => Container(
+    padding: const EdgeInsets.all(19),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(21),
+      border: Border.all(color: bikeHubLine),
+      boxShadow: const [
+        BoxShadow(
+          color: Color(0x08000000),
+          blurRadius: 18,
+          offset: Offset(0, 7),
+        ),
+      ],
+    ),
+    child: child,
+  );
+  Widget _label(String text) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text(
+      text,
+      style: const TextStyle(
+        color: bikeHubInk,
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
+  Widget _tab(String text, bool active) => InkWell(
+    onTap: active
+        ? null
+        : () => Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (_) => const SignupPage()),
+          ),
+    child: Container(
+      height: 44,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: active ? bikeHubRed : bikeHubLine,
+            width: active ? 2 : 1,
+          ),
+        ),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          color: active ? bikeHubRed : bikeHubMuted,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    ),
+  );
+  Widget _rolePicker() => Row(
+    children: [
+      _roleOption(DashboardRole.user, Icons.person_outline_rounded),
+      const SizedBox(width: 7),
+      _roleOption(DashboardRole.mechanic, Icons.handyman_outlined),
+      const SizedBox(width: 7),
+      _roleOption(DashboardRole.admin, Icons.admin_panel_settings_outlined),
+    ],
+  );
 
-  Widget _tab(String title, bool selected) => InkWell(
-        onTap: selected ? null : () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const SignupPage())),
-        child: Container(height: 46, alignment: Alignment.center, decoration: BoxDecoration(border: Border(bottom: BorderSide(color: selected ? bikeHubRed : bikeHubLine, width: selected ? 2.5 : 1))), child: Text(title, style: TextStyle(color: selected ? bikeHubRed : bikeHubMuted, fontSize: 17, fontWeight: FontWeight.w700))),
-      );
-
-  Widget _rolePicker() => Row(children: [
-        _roleButton(DashboardRole.user, Icons.person_outline),
-        const SizedBox(width: 8),
-        _roleButton(DashboardRole.mechanic, Icons.build_outlined),
-        const SizedBox(width: 8),
-        _roleButton(DashboardRole.admin, Icons.admin_panel_settings_outlined),
-      ]);
-
-  Widget _roleButton(DashboardRole role, IconData icon) {
-    final selected = _role == role;
+  Widget _roleOption(DashboardRole role, IconData icon) {
+    final selected = role == _role;
     return Expanded(
       child: InkWell(
         onTap: () => setState(() => _role = role),
-        child: Container(height: 48, decoration: BoxDecoration(color: selected ? const Color(0xFFFFF1EF) : Colors.white, border: Border.all(color: selected ? bikeHubRed : bikeHubLine), borderRadius: BorderRadius.circular(14)), child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(icon, size: 18, color: selected ? bikeHubRed : bikeHubMuted), const SizedBox(width: 5), Text(role.label, style: TextStyle(color: selected ? bikeHubRed : bikeHubMuted, fontWeight: FontWeight.w600, fontSize: 12))])),
+        child: Container(
+          height: 45,
+          decoration: BoxDecoration(
+            color: selected ? const Color(0xFFFFF0EF) : Colors.white,
+            border: Border.all(color: selected ? bikeHubRed : bikeHubLine),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: selected ? bikeHubRed : bikeHubMuted, size: 17),
+              const SizedBox(width: 4),
+              Text(
+                role.label,
+                style: TextStyle(
+                  color: selected ? bikeHubRed : bikeHubMuted,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 11,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
-
-  Widget _input(String hint, {bool obscure = false}) => TextField(obscureText: obscure, decoration: InputDecoration(hintText: hint, contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15), enabledBorder: OutlineInputBorder(borderSide: const BorderSide(color: bikeHubLine), borderRadius: BorderRadius.circular(15)), focusedBorder: OutlineInputBorder(borderSide: const BorderSide(color: bikeHubRed, width: 1.5), borderRadius: BorderRadius.circular(15))));
-
-  void _openDashboard(BuildContext context) => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => DashboardPage(role: _role)));
 }

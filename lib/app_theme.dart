@@ -15,7 +15,7 @@ final bikeHubTheme = ThemeData(
     surface: Colors.white,
   ),
   scaffoldBackgroundColor: Colors.white,
-  fontFamily: 'Roboto',
+  fontFamily: 'OpenSans',
   textTheme: const TextTheme(
     headlineLarge: TextStyle(
       fontSize: 30,

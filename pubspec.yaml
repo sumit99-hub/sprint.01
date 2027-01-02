@@ -61,6 +61,16 @@ flutter:
   assets:
     - assets/images/
 
+  fonts:
+    - family: OpenSans
+      fonts:
+        - asset: assets/Fonts/OpenSans-Regular.ttf
+          weight: 400
+        - asset: assets/Fonts/OpenSans-Bold.ttf
+          weight: 700
+        - asset: assets/Fonts/OpenSans-Italic.ttf
+          style: italic
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg
